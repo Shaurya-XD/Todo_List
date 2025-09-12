@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Todo</title>
+    <link rel="stylesheet" href="/assets/pico.min.css">
+</head>
+<body>
+    <main class="container">
+        <nav>
+            <ul>
+                <li><strong>Todo App</strong></li>
+            </ul>
+            <ul>
+                <li><a href="index.php">List Todos</a></li>
+                <li><a href="create.php">Create Todo</a></li>
+            </ul>
+        </nav>
+        
+        <h1>Create New Todo</h1>
+        
+        <?php if (!empty($success_message)) { ?>
+        <article style="background-color: palegreen; border-left: 4px solid green;">
+            <p style="color: darkgreen; margin: 0;"><?= $success_message; ?></p>
+        </article>
+        <?php } ?>
+        
+        <?php if (!empty($error_message)) { ?>
+        <article style="background-color: pink; border-left: 4px solid red;">
+            <p style="color: darkred; margin: 0;"><?= $error_message; ?></p>
+        </article>
+        <?php } ?>
+        
+        <form method="POST" action="create.php">
+            <fieldset>
+                <label for="description">
+                    Description
+                    <input type="text" id="description" name="description" placeholder="Enter todo description" required <?= !empty($success_message) ? 'value=""' : 'value="' . ($_POST['description'] ?? '') . '"'; ?>>
+                </label>
+                
+                <label for="due_date">
+                    Due Date
+                    <input type="date" id="due_date" name="due_date" required <?= !empty($success_message) ? 'value=""' : 'value="' . ($_POST['due_date'] ?? '') . '"'; ?>>
+                </label>
+                
+                <button type="submit">Create Todo</button>
+            </fieldset>
+        </form>
+    </main>
+</body>
+</html>
